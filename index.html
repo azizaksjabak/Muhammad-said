@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muhammad Said — 3 yosh!</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #1e3a8a 0%, #0f172a 60%, #020617 100%);
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+    .card {
+      position: relative;
+      z-index: 2;
+      max-width: 440px;
+      width: 100%;
+      padding: 32px 24px;
+      border-radius: 20px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 2px solid #38bdf8;
+      box-shadow: 0 15px 40px rgba(2, 132, 199, 0.35);
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+    }
+    h1 {
+      font-size: 26px;
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+    .step-text {
+      font-size: 17px;
+      line-height: 1.6;
+      color: #e2e8f0;
+      min-height: 125px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      animation: fadeIn 0.4s ease;
+    }
+    .btn {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:active {
+      transform: scale(0.97);
+    }
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #334155;
+      transition: background 0.3s;
+    }
+    .dot.active {
+      background: #38bdf8;
+    }
+    .particle {
+      position: fixed;
+      font-size: 26px;
+      pointer-events: none;
+      z-index: 10;
+      animation: floatUp 1.8s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 1; }
+      100% { transform: translateY(-220px) scale(1.3); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="badge" id="stepBadge">1 / 3 — Jiyanim uchun</div>
+    <h1 id="title">Muhammad Said 🎂</h1>
+    <div class="step-text" id="message">
+      Jiyanim Muhammad Saidni tugʻilgan kuni bilan chin qalbimdan tabriklayman!
+    </div>
+    <button class="btn" id="nextBtn" onclick="nextSlide()">Keyingisi ➔</button>
+    <div class="dots">
+      <div class="dot active" id="dot0"></div>
+      <div class="dot" id="dot1"></div>
+      <div class="dot" id="dot2"></div>
+    </div>
+  </div>
+
+  <script>
+    const slides = [
+      {
+        badge: "1 / 3 — Jiyanim uchun",
+        title: "Muhammad Said 🎂",
+        text: "Jiyanim Muhammad Saidni tugʻilgan kuni bilan chin qalbimdan tabriklayman!",
+        btn: "Keyingisi ➔"
+      },
+      {
+        badge: "2 / 3 — Samimiy tilak",
+        title: "Baxtli bolalik ✨",
+        text: "Bugun uyimizning eng shirin quvonchi Muhammad Saidning bayrami! Umri uzoq, sogʻligʻi mustahkam boʻlsin. Opa, shunday ajoyib farzand bilan sizni ham tabriklayman, yuzingizdan tabassum arimasin!",
+        btn: "Keyingisi ➔"
+      },
+      {
+        badge: "3 / 3 — 3 yosh muborak!",
+        title: "3 yoshli polvon! 🚀",
+        text: "Mana, Muhammad Said ham 3 yoshga toʻldi! Aqlli, jasur va kuchli yigit boʻlib ulgʻaysin. Ota-onasining faxri boʻlib, barcha orzulariga yetsin. Tugʻilgan kuning muborak, jiyanim!",
+        btn: "Yana tabriklash 🎉"
+      }
+    ];
+
+    let current = 0;
+
+    function launchReactions() {
+      const emojis = ["🎉", "🎂", "💙", "🚀", "⭐", "🎈", "👏"];
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement("div");
+        el.className = "particle";
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = Math.random() * 90 + 5 + "vw";
+        el.style.top = Math.random() * 40 + 50 + "vh";
+        el.style.animationDuration = (Math.random() * 0.8 + 1.2) + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2000);
+      }
+    }
+
+    function nextSlide() {
+      current = (current + 1) % slides.length;
+      const slide = slides[current];
+
+      document.getElementById("stepBadge").textContent = slide.badge;
+      document.getElementById("title").textContent = slide.title;
+
+      const msgEl = document.getElementById("message");
+      msgEl.style.animation = "none";
+      msgEl.offsetHeight;
+      msgEl.style.animation = "fadeIn 0.4s ease";
+      msgEl.textContent = slide.text;
+
+      document.getElementById("nextBtn").textContent = slide.btn;
+
+      for (let i = 0; i < 3; i++) {
+        document.getElementById("dot" + i).classList.toggle("active", i === current);
+      }
+
+      launchReactions();
+    }
+
+    window.onload = launchReactions;
+  </script>
+</body>
+  </html>
+  
